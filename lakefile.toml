@@ -1,0 +1,19 @@
+name = "ProofKimberlingMosesConjecture6"
+version = "0.1.0"
+defaultTargets = ["Result"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Result"
+roots = ["Result"]
+globs = ["Result"]
+
+[[lean_lib]]
+name = "Sequences"
+srcDir = "sequences"
+roots = ["KimberlingBlocks", "KimberlingCore", "KimberlingDensity", "KimberlingGaps", "KimberlingGeneral", "KimberlingIrregular", "KimberlingShifts", "KimberlingSolution", "KimberlingThreshold"]
+globs = ["KimberlingBlocks", "KimberlingCore", "KimberlingDensity", "KimberlingGaps", "KimberlingGeneral", "KimberlingIrregular", "KimberlingShifts", "KimberlingSolution", "KimberlingThreshold"]
