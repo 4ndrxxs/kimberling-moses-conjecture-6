@@ -27,6 +27,12 @@ For $h=k=2$, Theorem 3 and Corollary 5 in the original paper give an earlier sol
 
 These proof sources also appear in the author's earlier combined repository. The companion project for Conjecture 14 shares the block construction and compares two equations with different offsets. [Archived source](https://github.com/4ndrxxs/formal-combinatorics/blob/1024b8d59eca29300691c87cb92c1c1fa51940c6/sequences/KimberlingGeneral.lean) · [Conjecture 14](https://github.com/4ndrxxs/kimberling-moses-conjecture-14)
 
+## English manuscript
+
+The manuscript treats the advanced-subscript equations in Conjectures 6 and 14. The formal development of the offset-by-two case has its own repository. [Conjecture 14](https://github.com/4ndrxxs/kimberling-moses-conjecture-14)
+
+[Read the manuscript (PDF)](paper/main.pdf) · [LaTeX source](paper/complementary-sequences.tex)
+
 ## Check the proof
 
 From the repository root, with [elan](https://github.com/leanprover/elan) installed, run

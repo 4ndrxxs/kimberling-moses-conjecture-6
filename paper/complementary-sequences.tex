@@ -1,0 +1,321 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\NN}{\mathbb N}
+\title[Complementary equations with advanced subscripts]
+{Solutions and counterexamples for complementary equations with advanced subscripts}
+\date{}
+\subjclass[2020]{11B83, 11B37, 11B05}
+\keywords{Complementary sequences, linear recurrence, natural density, advanced subscript}
+\begin{document}
+\begin{abstract}
+We resolve the eight numbered conjectures in a 2021 paper of Kimberling
+and Moses. For $a_n=b_{hn}+b_{khn}$ we give a closed formula for $a_n$
+and replace two proposed formulas that fail. For $a_n=b_{2n}+b_{4n}+1$
+and $a_n=b_n+b_{2n}$, one recursively defined binary sequence describes
+both solutions. Its ones have exactly the successive gaps $1$ through
+$5$, have natural density $2/5$, and their increasing enumeration satisfies
+no eventual constant-coefficient linear recurrence over $\mathbb C$.
+We prove three proposed offset identities and exhibit a uniquely solvable
+signed-offset equation below the conjectured threshold.
+\end{abstract}
+\maketitle
+
+\section{The equations}
+Let $\NN=\{0,1,\ldots\}$. Two strictly increasing maps $a,b$ from $\NN$
+to the positive integers are \emph{complementary} if their ranges
+partition the positive integers. We always require $b_0=1$.
+Kimberling and Moses \cite{km} study equations in which a term $a_n$ is
+given by two terms of $b$, with a larger index permitted on the right.
+This paper addresses the eight numbered conjectures in that article.
+The numbering below is theirs.
+
+\begin{table}[ht]
+\centering\small
+\caption{Conclusions for the eight conjectures.}
+\begin{tabular}{cl}
+\toprule
+Number&Conclusion\\
+\midrule
+6&The recurrence for $a$ holds. Two further formulas need correction.\\
+8&The index sequence is nonrecurrent and its gaps are $1,2,3,4,5$.\\
+ &The gaps of $a$ in the printed display are $6,7,8$.\\
+14, 15, 16&All three offset identities hold.\\
+18, 19&The five proposed gaps occur and the proposed density is $2/5$.\\
+20&A unique solution exists below the proposed threshold.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our proof constructs the sequences from the one reserved position in
+each block of consecutive integers. Earlier arguments by Bogdanov
+\cite{bog19} give the closed form in Conjecture~6 for $h=k=2$ and
+the two possible positions for the offset-one equation. Kimberling and
+Moses use the related structural result for $a_n=b_n+b_{2n}$ in their
+Theorem~17, following the discussion in \cite{mo19}. We identify the
+same binary word in both equations and determine its gaps and density.
+
+\begin{lemma}\label{lem:blocks}
+Let $H\ge1$, put $S=H+1$, and choose integers $1\le t_q\le S$.
+The complementary pair having $a_q=S q+t_q$ is given by
+\[
+ b_{Hq+r}=S q+r+1+\ind_{\{t_q\le r+1\}},\qquad 0\le r<H.
+\]
+If $t_0\ge2$ it satisfies $b_0=1$.
+\end{lemma}
+\begin{proof}
+In the consecutive block $Sq+1,\ldots,Sq+S$, omit exactly the entry of
+offset $t_q$ when listing the $b$-values. The formula counts that
+omission precisely when the next offset would reach it.
+\end{proof}
+
+\begin{lemma}\label{lem:unique}
+Given positive $u,v$ and $c\ge0$, there is at most one complementary
+solution of $a_n=b_{un}+b_{vn}+c$ with $b_0=1$.
+\end{lemma}
+\begin{proof}
+If two solutions differ, their $b$ sequences differ, because $b$
+determines its increasing complement. At the first unequal entry $j$,
+exchange the solutions so that $b_j<b'_j$. The integer $b_j$ exceeds
+all preceding common $b$-entries, so it occurs as $a'_m$ in the second
+solution. Both $b'_{um}$ and $b'_{vm}$ are strictly smaller than
+$a'_m=b_j<b'_j$ by positivity and $c\ge0$. Their indices precede $j$.
+The same sum in the first solution gives $a_m=b_j$, contradicting
+disjointness.
+\end{proof}
+
+\section{A closed form for the general dilation}
+\begin{theorem}\label{th:dil}
+Let $h,k\ge2$, $P=k+1$, $H=hP$, and $S=H+1$. The equation
+$a_n=b_{hn}+b_{khn}$ has exactly one complementary solution. It satisfies
+\begin{align}
+ a_n&=Sn+2+\ind_{\{P\nmid n\}},\label{eq:a}\\
+ a_{n+P}&=a_n+SP,\qquad b_{n+HP}=b_n+SP.\label{eq:shift}
+\end{align}
+In particular the positive integers in the $a$-sequence are precisely
+the classes of $a_0,\ldots,a_k$ modulo $SP$.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{lem:blocks} with $t_q=2$ at multiples of $P$ and $3$
+elsewhere. If $n=Pq+r$ with $0\le r<P$, the within-block index for
+$b_{hn}$ is $hr$. At $r=0$ its offset is $1$. At $r>0$ one has $hr\ge2$
+and its offset is $hr+2$. Apply the same computation with $n$ replaced
+by $kn$. Since $k\equiv-1\pmod P$, the two remainders are both zero
+or sum to $P$. The sum of the two quotients is then $n$ or $n-1$,
+respectively, since $n+kn=Pn$. This gives $Sn+2$ in the first case
+and $S(n-1)+hP+4=Sn+3$ in the second. Lemma~\ref{lem:unique}
+gives uniqueness. Periodicity of $t_q$ gives both shifts in
+\eqref{eq:shift}, and $0<a_0<\cdots<a_k<SP$ gives the classes.
+\end{proof}
+
+Conjecture~6 asserts
+$a_n=a_{n-1}+a_{n-k-1}-a_{n-k-2}$ for $n\ge k+2$.
+Taking differences in \eqref{eq:shift} proves it.
+The initial values are $a_0=2$ and $a_j=Sj+3$ for $1\le j\le k$,
+as proposed. Formula \eqref{eq:a} also gives $a_{k+1}=SP+2$.
+The printed modulus $(k+1)(2k+h+1)$ fails already for $(h,k)=(3,2)$.
+Here $a_0,a_1,a_2,a_3=2,13,23,32$, and $32\bmod24=8$ lies outside
+the three proposed classes. For $b$ the printed difference recurrence
+uses lag $m=(k+2)hk+h-5$. At $h=k=2$ it gives $m=13$ and would require
+\[
+                  b_{19}=b_{18}+b_6-b_5=22+8-7=23.
+\]
+In fact $b_{19}=24$ by Lemma~\ref{lem:blocks}. The lag
+$HP=h(k+1)^2$ in the first differences of $b$ follows from
+\eqref{eq:shift}.
+
+\section{Offsets for the equation with subscripts \texorpdfstring{$2n,4n$}{2n, 4n}}
+Let $a^{(c)},b^{(c)}$ solve
+\[
+             a^{(c)}_n=b^{(c)}_{2n}+b^{(c)}_{4n}+c .
+\]
+For $c=0,2,3,5$ use Lemma~\ref{lem:blocks} with $H=6$ and the
+following two entries for each offset.
+\[
+\begin{array}{c|rr|rr}
+ c &t_{3j}&t_{3j+1}=t_{3j+2}
+ &a^{(c)}_{3j}-a^{(0)}_{3j}
+ &a^{(c)}_{3j+r}-a^{(0)}_{3j+r}\ (r=1,2)\\\hline
+ 0&2&3&0&0\\
+ 2&4&4&2&1\\
+ 3&5&5&3&2\\
+ 5&7&6&5&3
+\end{array}
+\]
+To verify the table, $t$ has period $3$, $b_{j+18}=b_j+21$, and
+$a_{n+9}=a_n+63$. Thus the required equation reduces to $0\le n<9$.
+For $n=3q+r$ the within-block indices for $b_{2n},b_{4n}$ are,
+respectively, $(0,0)$, $(2,4)$ and $(4,2)$ as $r=0,1,2$. The block
+numbers are $(q,2q)$ for $r=0,1$ and $(q,2q+1)$ for $r=2$.
+Substitution in Lemma~\ref{lem:blocks} gives the displayed offsets
+for each $q\bmod3$. Uniqueness follows from Lemma~\ref{lem:unique}.
+The last two columns prove Conjectures~14, 15 and~16.
+
+\section{A common binary word}
+Define $e:\NN\to\{0,1\}$ by
+\begin{equation}\label{eq:e}
+ e_{3j}=0,\qquad e_{3j+1}=1-e_j,\qquad e_{3j+2}=1-e_{2j+1}.
+\end{equation}
+The arguments on the right of the last two rules are strictly smaller
+than those on the left, including $j=0$.
+
+\begin{theorem}\label{th:word}
+The offset-one equation at subscripts $2n,4n$ and the equation
+$a_n=b_n+b_{2n}$ each have a unique complementary solution. They satisfy
+\[
+ a^{(1)}_n=7n+3+e_n,\qquad
+ a_n=4n+2+e_n,\qquad b_{3n+1}=4n+3-e_n .
+\]
+\end{theorem}
+\begin{proof}
+For the first equation take $H=6$ and $t_n=3+e_n$ in
+Lemma~\ref{lem:blocks}. For the second take $H=3$ and $t_n=2+e_n$.
+In the latter case $b_{3n}=4n+1$ and $b_{3n+2}=4n+4$. For
+$n=3j+r$ one obtains
+\[
+\begin{array}{c|cc}
+r& b^{(1)}_{2n}+b^{(1)}_{4n}+1-21j & b_n+b_{2n}-12j\\\hline
+0&3&2\\
+1&11-e_j&7-e_j\\
+2&18-e_{2j+1}&11-e_{2j+1}.
+\end{array}
+\]
+Rule \eqref{eq:e} makes these entries exactly the required $a$-values
+with the same subtractions. Apply Lemma~\ref{lem:unique}.
+\end{proof}
+
+Thus $\{n:a^{(1)}_n=7n+4\}$ and $\{n:b_{3n+1}=4n+2\}$ are the same
+set $E=\{n:e_n=1\}$. Write its increasing enumeration as
+$r_0,r_1,\ldots$. Equation~(10) in \cite{km} describes this index
+sequence in the offset-one problem. In the discussion of Conjecture~18
+the authors list positions beginning at one, while their defining
+formula uses a zero-based index. Both conventions give the same gaps
+and density.
+
+\begin{theorem}\label{th:gaps}
+The successive gaps in $E$ are exactly $1,2,3,4,5$. The sequence $r$
+satisfies no eventual homogeneous linear recurrence with constant
+complex coefficients.
+\end{theorem}
+\begin{proof}
+Equation \eqref{eq:e} gives $e_{9j+1}=e_{9j+5}=1$. The gaps between
+these indices alternate between four and five. Thus every interval
+$(n,n+5]$ meets $E$, so no successive gap in $E$ exceeds five.
+The following consecutive pairs exhibit all five gaps.
+\[
+ (13,14),\quad (5,7),\quad(7,10),\quad(1,5),\quad(68,73).
+\]
+For the last pair, $e_{23}=e_{47}=1$ and rule \eqref{eq:e} gives the
+six bits $1,0,0,0,0,1$ at positions $68$ through $73$.
+
+Suppose $e$ has a positive eventual period $d$. If $3\nmid d$,
+one or two advances by $d$ take a sufficiently large index
+$9j+1$ to a multiple of $3$, a contradiction. If $d=3h$, equality
+at $3j+1$ and $3(j+h)+1$ on the tail makes $h$ a period on the
+tail by \eqref{eq:e}. Descent rules out every positive eventual period.
+
+If $r$ satisfied a constant-coefficient recurrence on a tail, its
+successive differences would satisfy the same recurrence, by
+subtraction. Their finitely many possible values give finitely many
+windows of any fixed length. Equal windows of recurrence length force
+all subsequent terms to agree. The gap sequence would therefore have
+a positive eventual period $d$. The difference $r_{j+d}-r_j$ would
+then be a fixed positive integer $L$ for all sufficiently large $j$.
+Since $r$ enumerates all of $E$, membership of a sufficiently large
+integer in $E$ is equivalent to membership of its translate by $L$.
+This would make $e$ eventually periodic.
+\end{proof}
+
+This proves the nonrecurrence in Conjecture~8 and the five-gap claim for
+the index sequence referred to in the preceding text of \cite{km}.
+The displayed formula in Conjecture~8 uses $a_n-a_{n-1}$. Literally,
+these differences are $7+e_n-e_{n-1}$, with possible values exactly
+$6,7,8$: the adjacent bit pairs $10,00,01$ all occur among
+$e_0,\ldots,e_4$. Theorem~\ref{th:gaps} also proves Conjecture~18.
+
+\begin{theorem}\label{th:density}
+The set $E$ has ordinary natural density $2/5$. More generally, on
+each progression $\{dj+b:j\ge0\}$ with $d\ge1$, $b\ge0$ and $3\nmid d$,
+the limiting fraction of indices with bit one is $2/5$.
+\end{theorem}
+\begin{proof}
+Put $z_j=5e_j-2$. Its three rules are $z_{3j}=-2$,
+$z_{3j+1}=1-z_j$, and $z_{3j+2}=1-z_{2j+1}$. We claim that
+\begin{equation}\label{eq:mean}
+       \left|\sum_{i=0}^{3^h-1} z_{di+b}\right|\le3\cdot2^h .
+\end{equation}
+The case $h=0$ follows from $|z_j|\le3$. Split a block of length
+$3^{h+1}$ into its three index classes modulo $3$. Their arguments
+$di+b$ meet all three residues because $3\nmid d$. The three constant
+parts $-2,1,1$ sum to zero at each triple. The remaining two sums are
+negatives of blocks of length $3^h$, with steps $d$ and $2d$ and
+nonnegative initial arguments. The induction hypothesis proves
+\eqref{eq:mean}. For fixed $h$ split a prefix of length $N$ into full
+blocks of length $3^h$ and a remainder. After division by $N$ the
+absolute mean is bounded by $3(2/3)^h+3\cdot3^h/N$. First send
+$N\to\infty$, then $h\to\infty$. The mean of $z$ is zero, which
+gives the claimed density for $e$.
+\end{proof}
+Taking $(d,b)=(1,0)$ proves Conjecture~19.
+
+\section{A unique solution below the proposed threshold}
+Conjecture~20 concerns $a_n=u b_n+v b_{n+k}+c$ for integers
+$1\le u\le v$, $k\ge1$ and $c\in\mathbb Z$. It asserts uniqueness
+precisely when $c\ge2-u-v+k-vk$. The discussion in Section~6 of
+\cite{km} explicitly permits negative $c$.
+\begin{theorem}
+The equation $a_n=b_n+b_{n+1}-2$ has exactly one complementary
+solution with $b_0=1$. It is
+\[
+       a_n=3n+2,\qquad b_{2j}=3j+1,\qquad b_{2j+1}=3j+3 .
+\]
+\end{theorem}
+\begin{proof}
+The residue classes modulo three give complementarity, and substitution
+at each parity gives the equation. Conversely $a_0=b_1-1$.
+If $b_1=2$ then $a_0=b_0=1$. If $b_1\ge4$ then $2$ lies in neither
+sequence, as $a_0\ge3$. Thus every solution begins with $b_1=3$,
+$a_0=2$. At a first unequal $b$-entry $b_j<b'_j$ we have $j\ge2$.
+As in Lemma~\ref{lem:unique}, $b_j=a'_m$ for some $m$, now with
+$m\ge1$ because $a'_0=2<b_j$. Both summands $b'_m,b'_{m+1}$ are
+at least three, so each is smaller than $a'_m=b'_m+b'_{m+1}-2$.
+The summands are preceding common entries. This puts $b_j$ in the
+first $a$-sequence, a contradiction.
+\end{proof}
+Here $u=v=k=1$ and the proposed lower bound is zero. The example
+disproves its necessity. It leaves the classification of all signed
+offsets for the general weighted and shifted equation a separate
+problem.
+
+\section*{Verification}
+The proofs above are independent of numerical pattern detection. The
+supplement also verifies each answer in Lean~4.36.0 with mathlib.
+Its aggregate theorem, \texttt{KimberlingMoses.all\_eight}, appears in the
+supplement's main Lean file. It includes existence witnesses and
+the integer-valued counterexample to the recurrence for $b$. Its
+axiom report lists propositional extensionality, classical choice and
+quotient soundness. The accompanying Python program
+\texttt{verify\_kimberling.py} checks 75,001 terms of $a$ and 150,001
+terms of $b$ in the basic equation directly from complementarity, as
+well as the five gap witnesses and the finite counterexamples. AI
+assistance was used in developing the proofs, programs and manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{bog19} I.~Bogdanov, answer to C.~Kimberling,
+\emph{Difference of two integer sequences: all zeros and ones?},
+MathOverflow, 1~October 2019,
+\url{https://mathoverflow.net/questions/342867}.
+\bibitem{km} C.~Kimberling and P.~J.~C.~Moses,
+\emph{Complementary equations with advanced subscripts},
+J.~Integer Seq. \textbf{24} (2021), Article 21.3.3,
+\url{https://cs.uwaterloo.ca/journals/JIS/VOL24/Kimberling/kimb23.html}.
+\bibitem{mo19} C.~Kimberling, \emph{Simple-looking sequences $a$ and $b$
+defined by a complementary equation}, MathOverflow, July 2019, with
+answers by Deld, I.~Bogdanov and others,
+\url{https://mathoverflow.net/questions/336348}.
+\end{thebibliography}
+\end{document}
